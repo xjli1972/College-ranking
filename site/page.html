@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compare U.S. colleges across one list of universities and liberal arts colleges. Set your own weights for student choice, prestige, education and AI judgment.">
+<title>Top 100 U.S. Colleges | Independent ranking for 2026</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<header id="start">
+  <div class="navwrap"><nav class="shell" aria-label="Main">
+    <a class="identity" href="#start"><svg width="35" height="32" viewBox="0 0 36 32" fill="none" aria-hidden="true"><path fill="#77d5c1" d="M1 6q9 0 15 6v17Q10 24 1 24Z"/><path fill="#fff" d="M35 6q-9 0-15 6v17q6-5 15-5Z"/><path d="M11 1q6 1 7 8q-6-2-7-8" fill="#eac258"/></svg>College Rankings</a>
+    <div class="navitems"><a href="#weights">Weights</a><button class="navcompare" data-compare>Compare</button><a href="#method">Method</a><a href="#sources">Sources</a><button class="print" data-print aria-label="Print report"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg><span>Print</span></button></div>
+  </nav></div>
+  <div class="hero"><div class="heroArt" aria-hidden="true"></div>
+    <div class="shell"><div class="copy">
+    <p class="edition">Independent guide for 2026</p>
+    <h1>The top 100<br><span>U.S. colleges</span></h1>
+    <p id="lead">Compare research universities and liberal arts colleges on one list. See how your priorities change the order.</p>
+    </div></div>
+  </div>
+</header>
+<main>
+<section id="list" class="shell">
+ <h2 class="sr">College rankings</h2>
+ <div class="brief">
+   <p id="blurb"></p>
+   <p class="caution"><b>For personal research only.</b> Verify costs, programs and aid before making a decision. <a href="#notice">Use and limitations</a></p>
+ </div>
+ <details id="weights" class="weightbox interactive">
+   <summary><strong>Adjust weights</strong><span id="split"></span></summary>
+   <form id="settings">
+     <p>Set the relative importance of each factor. Use zero to leave one out. The weights need not add up to 100.</p>
+     <div class="inputs">
+       <label>Cross-yield<input name="cross_yield" type="number" min="0" step="any" required></label>
+       <label>Prestige<input name="prestige" type="number" min="0" step="any" required></label>
+       <label>Education<input name="education" type="number" min="0" step="any" required></label>
+       <label>AI judgment<input name="ai_judgment" type="number" min="0" step="any" required></label>
+     </div>
+     <div id="weightError" role="alert"></div>
+     <div class="controls">
+       <button class="solid" type="submit">Apply weights</button>
+       <button class="quiet" type="button" id="noai">Without AI</button>
+       <button class="quiet" type="button" id="reset">Published weights</button>
+       <button class="quiet" type="button" data-file>Download ranking</button>
+     </div>
+     <p>Your settings stay in this tab. Downloads contain all 338 colleges and your chosen weights.</p>
+   </form>
+ </details>
+ <noscript>Enable JavaScript to view the interactive list, or open the <a href="ranking.csv">ranking table</a>.</noscript>
+ <div class="tools interactive">
+ <div class="lookup"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg><input id="query" type="search" autocomplete="off" aria-label="Search the top 100" placeholder="Search the top 100"></div>
+ <label class="select"><span class="sr">Filter by college type</span><select id="filter"><option value="any">All colleges</option><option value="Research">Research</option><option value="Liberal arts">Liberal arts</option><option value="Public">Public</option><option value="Private">Private</option><option value="Other four-year">Other four-year</option></select><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
+ <label class="select"><span class="sr">Order colleges</span><select id="order"><option value="place">Current rank</option><option value="choice">Cross-yield</option><option value="prestige">Prestige</option><option value="education">Education</option><option value="ai">AI judgment</option><option value="name">College name</option></select><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
+ <button id="read" class="quiet" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Read all</span></button>
+ <button class="solid" data-compare><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="14" rx="1.4"/><rect x="14" y="5" width="7" height="14" rx="1.4"/></svg><span>Compare<span class="wide"> colleges</span></span></button>
+ </div>
+ <div class="extra"><span id="showing" aria-live="polite">100 colleges</span><button id="clear" hidden>Clear filters</button></div>
+ <div class="head rowgrid">
+  <button data-sort="place">Rank</button><button data-sort="name">College</button>
+  <button data-sort="score">Score</button><span class="barlabel">Point breakdown</span>
+  <button data-sort="choice" class="c1">Cross-yield</button><button data-sort="prestige" class="c2">Prestige</button><button data-sort="education" class="c3">Education</button><button data-sort="ai" class="c4" title="AI judgment">AI</button><span></span>
+ </div>
+ <div class="mobileKey"><b class="c1">Cross-yield</b><b class="c2">Prestige</b><b class="c3">Education</b><b class="c4">AI</b></div>
+ <div id="rows"></div>
+ <div class="none" hidden><h3>No colleges match those filters.</h3><button id="retry" class="underline">Show the full top 100</button></div>
+ <div class="endlist"><span>Factors use a 100-point scale. Bars show weighted points. An equals sign marks a tie.</span><a href="#list">Back to rankings ↑</a></div>
+ <div id="tray" hidden class="interactive"><span id="selection" aria-live="polite"></span><button class="textbutton" id="remove">Clear</button><button data-compare class="solid">Compare</button></div>
+</section>
+<section id="guide" class="shell feature">
+ <div class="writing"><h2>Choosing between offers</h2>
+ <p>Suppose a small college and a research university both offer you a place. Would a change in class size or access to a professor change your decision?</p>
+ <p>Compare the two schools. Then adjust the education weight and see whether they change places. Check the actual courses and aid offers before you decide.</p>
+ <button class="solid interactive" data-compare>Compare two offers</button></div>
+ <div class="viz"><h3>Estimated student preferences</h3><p>Model share for the first college in each pair</p><div id="estimates"></div><div class="explainchart">The center mark means an even split. These predictions use the fixed choice model. Your weights affect the overall ranking only.</div></div>
+</section>
+<section class="shell chapter" id="method">
+ <div class="side"><h2>How the ranking works</h2>
+ <p>December 19, 2026</p>
+ <p id="composition"></p>
+ <p class="interactive"><a href="#files">Get the data</a></p>
+ </div>
+ <div class="writing">
+ <h3>The published formula</h3>
+ <p>The analysis compares 338 colleges under the same formula. This section describes the published weights. Custom settings change the weights and totals. Cross-yield measures how students choose between competing offers. Ordinary yield counts how many admitted students enroll, regardless of their other offers.</p>
+ <p>The ranking uses an estimate of cross-yield. No public dataset here records every student’s offers or the financial aid attached to them. Geography, cost and the programs a student wants can all influence the choice.</p>
+ <table class="formula"><thead><tr><th>Measure</th><th>Points available</th></tr></thead>
+ <tbody>
+ <tr class="section"><th class="c1">Cross-yield</th><td>50</td></tr>
+ <tr><th>Average predicted preference across 337 opponents</th><td>50</td></tr>
+ <tr class="section"><th class="c2">Prestige</th><td>20</td></tr>
+ <tr><th>Long-term standing within category</th><td>16⅔</td></tr><tr><th>Public favorability</th><td>3⅓</td></tr>
+ <tr class="section"><th class="c3">Education quality</th><td>20</td></tr>
+ <tr><th>Learning opportunities</th><td>6</td></tr><tr><th>Six-year completion</th><td>6</td></tr><tr><th>First-year retention</th><td>4</td></tr><tr><th>Student-to-faculty ratio</th><td>4</td></tr>
+ <tr class="section"><th class="c4">AI judgment</th><td>10</td></tr>
+ <tr><th>Editorial assessment of gaps and peer comparisons</th><td>10</td></tr>
+ </tbody></table>
+ <p>Each component uses a 100-point scale. Multiply the four scores by their weights and add the unrounded results. The calculator ranks totals at nine decimal places before displaying two. The equals sign marks colleges that share a rank. The next rank skips a number.</p>
+ <h3 id="rule">What AI judgment changes</h3>
+ <p>The first three factors supply up to 90 points. AI judgment supplies up to ten more. This editorial assessment reflects judgments about missing evidence and particular school comparisons. It cannot establish that a source is biased or that one college is objectively better.</p>
+ <p>Every school starts with four editorial points, leaving room to subtract four or add six. The AI column shows that starting value as 40 on a 100-point scale. The asymmetric scale allows more room for colleges that the preference sources may undervalue. The review leaves 325 colleges at four points. The table lists all thirteen exceptions, including one outside the top 100.</p>
+ <p>The table compares the published ranking with the same formula after removing the editorial factor. These are fixed reference positions. To try your own mix, use <a href="#weights">Adjust weights</a>.</p>
+ <table class="rankchange"><caption>Published weights only</caption><thead><tr><th>College</th><th>AI points<br>out of 10</th><th>Rank without AI</th><th>Final rank</th></tr></thead><tbody></tbody></table>
+ <p><b>Close comparisons.</b> Harvard and Stanford each receive 1.25 extra points. Harvard led Yale and Stanford in their direct matchups. Stanford ranked second on choice and first on public favorability. Yale’s direct comparison with Stanford remains inconclusive. The order among these three reflects an editorial preference.</p>
+ <p>Chicago loses one point because Columbia and Caltech each led it head to head. Pennsylvania gains 0.75 point for its sustained standing, completion and retention relative to Brown, Dartmouth and Cornell. Penn’s direct split with Dartmouth was even. These decisions deliberately give extra influence to evidence that already enters the formula.</p>
+ <p><b>Two deliberate ties.</b> The assessment treats Williams and Amherst as peers at the top of the liberal arts group. Williams led its category for ten editions. Its two preference rankings differ by 119 places. Amherst receives 4.50 points, and Williams receives the amount needed to match Amherst’s total.</p>
+ <p>Berkeley and the University of California, Los Angeles (UCLA) rank twelfth and thirteenth on choice. The allowance offsets part of the penalty for higher student-to-faculty ratios at these two large public campuses. Berkeley receives 6.50 points. UCLA receives the amount needed to match Berkeley’s total. The direct sample favors UCLA, 61% to 39%.</p>
+ <p>These two ties reflect editorial targets under the published weights. Changing the weights may break them. The judgment points close the exact gaps before rounding. The comparison tool shows modeled preference estimates separately from the ranking. The name order within each tie is alphabetical.</p>
+ <p><b>Sparse evidence.</b> Outside the two tied pairs, a college receives one extra point if it meets four conditions. It has fewer than two direct comparisons and its two published choice positions differ by at least 75 places. Its category median is 25 or better, and its completion rate is at least 85%. Five schools qualify. The thresholds express editorial judgment.</p>
+ <p>Small gaps warrant caution. Pitzer and Virginia Tech both display 65.46, but their full scores differ. The calculator keeps nine decimals when testing for ties to absorb floating-point noise.</p>
+ <h3>Evidence and limitations</h3>
+ <details class="note"><summary>Which colleges qualified?</summary>
+ <p>The pool covers operating public and nonprofit institutions in the United States that primarily award bachelor’s degrees and report completion and retention. Inclusion also requires a match to at least one published preference ranking.</p>
+ <p>Of 348 scored entries in The Olive Book, 331 met the criteria. Of 110 entries in the academic study, 109 had a usable match. The two sources share 102 institutions. The study lists Wheaton College without enough information to select a campus.</p>
+ <p>Federal campus identifiers tie the data together. Where the source used a generic university name, the analysis used the main campus when the match was clear. The College Scorecard’s Carnegie Basic Classification codes 15 and 16 identify research universities. Code 21 identifies baccalaureate colleges focused on arts and sciences. The remaining schools appear as other four-year colleges.</p>
+ <p>The ranking cannot say how an omitted college would perform. Coverage depends on what the two preference studies published. The broader source flags possible confusion between Penn State campuses.</p>
+ </details>
+ <details class="note"><summary>How does the cross-yield model handle missing pairs?</summary>
+ <p>Two published lists supply starting positions. The Olive Book uses Parchment comparisons. Avery and colleagues studied 3,240 high-achieving students around 2000. The age of that cohort matters, especially for the seven schools with no newer list entry.</p>
+ <p>The broader index gets twice the starting weight of the historical study when both cover a school. A single available list gets the full weight otherwise. This convention treats ordinal positions across unequal samples as comparable, a simplifying assumption.</p>
+ <p>A Bradley–Terry model updates these starting estimates using 758 reported comparisons. The archive supplies 757 pairs among 40 universities. Parchment supplies the Amherst–Williams comparison. That single liberal arts pair cannot establish preferences across the whole sector.</p>
+ <p>The other 296 colleges have no individual matchup in this dataset. Their starting strengths stay fixed. The model compares each school to every other school, then averages the 337 predicted shares. This average differs from an observed enrollment rate.</p>
+ <p>The broader list and pair archive may cover the same Parchment decisions. Their dates and student populations vary. Neither a high choice score nor a reported pair interval establishes a causal effect of attending a school.</p>
+ </details>
+ <details class="note"><summary>How do the calculations work?</summary>
+ <p>Rank the 331 eligible broad index scores from high to low, averaging tied positions. Keep the historical study’s original ranks. For each rank, subtract it from 338.5, divide by 338 and convert the result to log odds. Average the available log odds with the weights above.</p>
+ <p>For each observed pair, apply the logistic function to the difference between the two fitted strengths. Fit those probabilities to the reported shares by minimizing weighted binary cross-entropy. Add half the sum of squared deviations from the starting strengths.</p>
+ <p>For each pair, divide 40 by its reported 95% interval width in percentage points. Square the result and limit it to the range 0.25 to 4. This weighting favors narrower intervals without assuming exact student counts.</p>
+ <p>The public snapshot includes fitted strengths and composite factors. It omits the underlying source tables and individual pair archive. Changing weights repeats the scoring step without refitting the choice model. To reproduce a prediction, subtract the second school’s strength from the first and apply the logistic function. Multiply by 100 to express the result as a percentage.</p>
+ </details>
+ <details class="note"><summary>What counts as prestige?</summary>
+ <p>Five-sixths of prestige comes from long-term standing and one-sixth from public opinion. The analysis takes the median available category rank across the 2018 through 2027 editions. The publisher released the 2027 edition in 2026. At least three observations must match.</p>
+ <p>The standing score divides 5,000 by 49 plus the median position. That gives first place 100 points and 51st place 50. The categories differ in size. Treating identical positions equally involves judgment, and published rankings also incorporate some educational outcomes.</p>
+ <p>For 129 schools without enough history, the model uses a rank of 150, near the university archive’s cutoff. This assumption can disadvantage regional and specialist schools. It affects two colleges in the top 100.</p>
+ <p>YouGov reports positive opinion among American adults. The survey covers 26 of these schools, all universities. The model assigns a midpoint of 50 to missing observations. Public familiarity can affect the result independently of academic reputation.</p>
+ </details>
+ <details class="note"><summary>What can education indicators tell a family?</summary>
+ <p>The learning score captures how students and recent alumni rated learning opportunities. The survey matches 265 schools here. The other 73 receive the survey median of 67, including four in the top 100.</p>
+ <p>Six-year completion covers first-time, full-time entrants in the 2019–20 cohort. Retention follows the fall 2023 full-time bachelor’s cohort. The student-to-faculty ratio comes from fall 2024. The model uses the two percentages directly and divides 500 by the ratio, capped at 100.</p>
+ <p>Student preparation and financial circumstances affect completion and retention. Staffing can indicate potential access to faculty. It cannot describe class size in a particular major or measure what an individual learns.</p>
+ </details>
+ </div>
+</section>
+<section id="sources" class="shell chapter">
+ <div class="side"><h2>Sources &amp; data</h2><p>Eight references cover the preference model, reputation and undergraduate experience.</p></div>
+ <div class="writing">
+ <ol class="references">
+ <li id="s1"><a href="https://www.olive-book.com/wp-content/uploads/2024/11/About-the-Ranking.pdf">The Olive Book, About the Ranking</a><p>November 2024. The first choice table supplies the broad index before the acceptance-rate adjustment.</p></li>
+ <li id="s2"><a href="https://kylewoodward.com/blog-data/pdfs/references/avery%2Bglickman%2Bhoxby%2Bmetrick-the-quarterly-journal-of-economics-2013A.pdf">A Revealed Preference Ranking of U.S. Colleges and Universities</a><p>Christopher Avery, Mark Glickman, Caroline Hoxby and Andrew Metrick. <i>Quarterly Journal of Economics</i>, 2013. Table III supplies the matriculation rankings.</p></li>
+ <li id="s3"><a href="https://github.com/mattgg2015/university-ranking/tree/3b3fd1d5dd0094b3ef8bd253bbc7d6afc0e42806">Archive of Parchment comparisons</a><p>The <a href="https://raw.githubusercontent.com/mattgg2015/university-ranking/3b3fd1d5dd0094b3ef8bd253bbc7d6afc0e42806/cross_admit_data.json">pair file</a> reports percentages and intervals for 757 of 780 possible matchups. The choice model used those shares in its fit. The archive does not provide individual decision dates.</p></li>
+ <li id="s4"><a href="https://www.parchment.com/c/college/tools/college-cross-admit-comparison.php?compare=Williams+College&amp;with=Amherst+College">Parchment, Williams and Amherst</a><p>Direct comparison and reported 95% interval. The public comparison can change with new observations.</p></li>
+ <li id="s5"><a href="https://www.andyreiter.com/datasets/">Andrew G. Reiter, U.S. News &amp; World Report Historical Liberal Arts College and University Rankings</a><p>Ten editions from the <a href="https://www.andyreiter.com/wp-content/uploads/2026/09/US-News-National-University-Rankings-Top-150-Through-2027.xlsx">university archive</a> and the <a href="https://www.andyreiter.com/wp-content/uploads/2026/09/US-News-Rankings-Liberal-Arts-Colleges-Through-2027.xlsx">liberal arts archive</a>.</p></li>
+ <li id="s6"><a href="https://yougov.com/en-us/ratings/universities">YouGov Ratings, universities in America</a><p>Source: YouGov plc, 2026, © All rights reserved. The prestige factor incorporates public favorability for the third quarter of 2026. This guide combines it with historical standing. See the <a href="https://yougov.com/en-us/about/terms/public-data-license">public data terms</a>.</p></li>
+ <li id="s7"><a href="https://prod-i.a.dj.com/public/resources/documents/WSJ.College.Sept2024.pdf">The Wall Street Journal and College Pulse, 2025 Best Colleges</a><p>September 2024 edition. Only the learning opportunities column enters the formula.</p></li>
+ <li id="s8"><a href="https://collegescorecard.ed.gov/data/">United States Department of Education, College Scorecard</a><p>The <a href="https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip">November 2, 2026 institution file</a> supplies completion, retention and faculty ratios. See the <a href="https://collegescorecard.ed.gov/files/CollegeScorecardDataDictionary.xlsx">cohort map</a> and <a href="https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf">definitions</a> for C150_4, RET_FT4 and STUFACR.</p></li>
+ </ol>
+ <div id="files" class="interactive"><h3>Recreate the ranking</h3>
+ <p>Get all 338 scores with your current weights, or clone the repository to build a standalone guide. The model uses a fixed data snapshot. No account, model subscription or online request is required to recalculate it.</p>
+ <div class="filebuttons">
+  <button class="solid" data-file>Download ranking</button>
+  <a class="quiet" href="https://github.com/xjli1972/College-ranking">Source and instructions</a>
+ </div></div>
+ <div id="notice"><h3>Use and limitations</h3>
+ <p>This independent project is for personal, noncommercial research. It gives no individualized admissions, education, financial or legal advice. The artificial intelligence (AI) component records editorial judgments, including deliberate ties. It cannot correct every bias.</p>
+ <p>Check programs, accreditation, renewal conditions and net costs with each institution. You are responsible for your decisions. No college or data provider sponsors or endorses this analysis.</p>
+ <p>The authors provide estimates as is, without warranties of accuracy, completeness, fitness or outcomes. To the extent permitted by law, the authors and contributors disclaim liability for decisions or losses arising from use of this guide.</p>
+ <p>Independent analysis by <a href="https://github.com/xjli1972/College-ranking">xjli1972</a>. The report and derived scores are available under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> to the extent the author holds rights. Third-party rights remain with their owners. Keep the attribution and identify changes.</p>
+ <details class="note"><summary>Software and font licenses</summary>
+ <p>Original software uses the <a href="https://github.com/xjli1972/College-ranking/blob/main/LICENSE">BSD Zero Clause License</a>. The guide uses renamed subsets of Newsreader and Source Sans 3 under the SIL Open Font License 1.1.</p>
+ <pre>@@Newsreader@@</pre><pre>@@SourceSans3@@</pre></details></div>
+ </div>
+</section>
+</main>
+<footer><div class="shell"><span>Independent college guide, 2026</span><a href="#start">Back to top ↑</a></div></footer>
+<button aria-label="Back to search" id="back" class="interactive" hidden>Find ↑</button><dialog id="compare" aria-labelledby="compareTitle">
+ <div class="modalhead"><h2 id="compareTitle">Compare colleges</h2><button class="icon" id="close" aria-label="Close comparison"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+ <div class="two"><label>First offer<select id="first"></select></label><label>Second offer<select id="second"></select></label></div>
+ <div id="result" aria-live="polite"></div>
+ <div class="modalfoot"><button id="swap" class="quiet">Swap colleges</button><button data-print class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg> Print comparison</button></div>
+</dialog>
+
+<script type="application/json" id="snapshot">@@DATA@@</script>
+<script>
+@@APP@@
+</script>
+</body></html>
